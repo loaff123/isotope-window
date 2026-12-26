@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isotope Window</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<header><div class="wrap line">
+<div class="brand"><svg width="41" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M2 29V18M8 29V10M14 29V3M20 29V14M26 29V22M32 29V9M38 29V24"/></svg>Isotope Window</div>
+<div class="row"><button id="lang">简中</button><button id="import" data-en="Import" data-zh="导入"></button>
+<input id="file" type="file" accept=".json" hidden>
+<button class="solid" id="export"><svg width="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1v10m-4-4 4 4 4-4M2 11v4h12v-4"/></svg><span data-en="Export report" data-zh="导出报告"></span></button></div>
+</div></header>
+<main class="wrap">
+<div class="heading line"><div><div class="eyebrow" data-en="Fine structure  /  Gaussian model" data-zh="同位素精细结构  /  高斯模型"></div><h1 id="name"></h1></div>
+<div class="row"><label class="sr" for="example" data-en="Example" data-zh="示例"></label><select id="example"></select><button id="reset" data-en="Reset" data-zh="重置"></button></div></div>
+<p id="notice" role="alert" hidden></p>
+<div class="layout">
+<div class="main">
+<section class="chart">
+<div class="line"><h2 data-en="Mass profile" data-zh="质量分布"></h2><div class="switch">
+<button id="opt" data-en="Optimised" data-zh="优化窗"></button><button id="ref" data-en="Centred" data-zh="居中窗"></button></div></div>
+<div id="legend"><span id="targetname"></span><span data-en="Other lines" data-zh="其他构型"></span><span data-en="Window" data-zh="积分区间"></span></div>
+<svg id="spectrum" width="100%" role="img"></svg>
+<div class="line"><span class="axis" data-en="Neutral mass · Da" data-zh="中性质量 · Da"></span><span id="fwhm"></span></div>
+<label class="sr" for="probe" data-en="Inspect mass profile" data-zh="沿谱图检查质量点"></label>
+<input id="probe" type="range" min="-500" max="500" value="0" step="1">
+<div class="line" id="readout"><span id="mass"></span><span id="instant"></span></div>
+<div class="limits line"><span data-en="Integration window" data-zh="积分区间"></span><strong id="window"></strong></div>
+</section>
+<section class="summary">
+<div class="line"><h2 data-en="Target share" data-zh="目标信号占比"></h2><span id="gain"></span></div>
+<div id="bars"></div>
+<p id="caption"></p><p class="sr" role="status" id="announce"></p>
+</section>
+</div>
+<section class="settings">
+<h2 data-en="Model settings" data-zh="模型设置"></h2>
+<form id="chem">
+<label for="formula" data-en="Neutral formula" data-zh="中性分子式"></label>
+<div class="row"><input id="formula" maxlength="99" autocomplete="off" spellcheck="false" autocapitalize="off" required><button data-en="Apply" data-zh="应用"></button></div>
+</form>
+<details><summary data-en="Supported elements" data-zh="支持元素"></summary><p data-en="H C N O F Na Mg Al Si P S Cl K Ca Fe Cu Br I. Use each symbol once. No brackets or charges. Up to 200 atoms and 150,000 count patterns." data-zh="H C N O F Na Mg Al Si P S Cl K Ca Fe Cu Br I。各元素只写一次，不含括号及电荷。最多 200 个原子、150,000 种构型。"></p></details>
+<label for="target" data-en="Target composition" data-zh="目标同位素构型"></label><div id="filter" hidden><label for="search" data-en="Filter by isotope code" data-zh="按同位素代码筛选"></label><input id="search" type="search" placeholder="13C:2"><p class="small" id="matches"></p></div><select id="target"></select>
+<p class="small" id="weight"></p>
+<div class="line control"><label for="resolution" data-en="Resolving power" data-zh="分辨本领"></label><input type="number" id="resolution" min="500" max="5000000" step="1"></div>
+<label class="sr" for="rslider" data-en="Log resolving power" data-zh="对数分辨本领"></label><input id="rslider" type="range" min="0" max="1000">
+<div class="ticks line"><span>500</span><span>5,000,000</span></div>
+<div class="line control"><label for="recovery" data-en="Target recovery" data-zh="目标回收率"></label><strong id="fraction"></strong></div>
+<input type="range" id="recovery" min="50" max="99" step="0.1">
+<label class="guard"><input type="checkbox" id="guard"><span data-en="Protect against ±3 ppm drift" data-zh="覆盖 ±3 ppm 漂移"></span></label>
+<p class="small" role="status" id="guardnote"></p>
+<div id="spec"></div>
+</section>
+</div>
+<div class="details">
+<section>
+<div class="line"><h2 data-en="What leaks in?" data-zh="哪些构型混入了窗口？"></h2><span id="mode"></span></div>
+<p class="small" data-en="Other compositions as a share of all signal inside the displayed window." data-zh="其他同位素构型在所示窗口内占全部信号的比例。"></p>
+<div id="leaks"></div></section>
+<section>
+<h2 data-en="Calibration stress test" data-zh="校准偏移测试"></h2>
+<p class="small" data-en="Move every line together and hold the displayed window still." data-zh="让所有峰一起偏移，保持当前积分区间不变。"></p>
+<table><thead><tr><th data-en="Shift" data-zh="偏移"></th><th data-en="Recovery" data-zh="回收率"></th><th data-en="Target share" data-zh="目标占比"></th></tr></thead><tbody id="stress"></tbody></table>
+</section>
+</div>
+<footer>
+<p data-en="Simulated natural isotope patterns, with one common Gaussian width. The calculation minimises other signal at zero drift. It excludes unrelated compounds, noise and detector effects. Results describe the model only." data-zh="按天然丰度模拟同位素构型，所有峰采用相同的高斯宽度。优化目标是让零漂移下的干扰信号最小。未计入其他化合物、噪声和检测器效应。结果仅适用于此模型。"></p>
+<p><a href="https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ascii=ascii2&amp;ele=&amp;isotype=all" data-en="NIST isotope data" data-zh="NIST 同位素数据"></a> · <a href="./LICENSE" data-en="Licence" data-zh="许可"></a></p>
+</footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body></html>

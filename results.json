@@ -1,0 +1,168 @@
+{
+  "node": "v24.22.3",
+  "os": "linux",
+  "arch": "x64",
+  "runs": [
+    {
+      "input": {
+        "formula": "C8H10N4O2",
+        "target": "15N",
+        "resolution": 30000,
+        "recovery": 0.8
+      },
+      "lines": 2970,
+      "buildMs": 8.303913999999999,
+      "timing": {
+        "centered": {
+          "medianMs": 0.0259190000000018,
+          "p95Ms": 0.27514200000000244
+        },
+        "optimise": {
+          "medianMs": 0.07614350000000059,
+          "p95Ms": 2.9316940000000073
+        },
+        "protectedGate": {
+          "medianMs": 0.11817649999999702,
+          "p95Ms": 1.115542000000005
+        }
+      },
+      "centerShare": 0.461206406773198,
+      "share": 0.6449381424631382,
+      "leak": 0.00578492240082577,
+      "centerLeak": 0.01227548530165906,
+      "guardShare": 0.5693598127723407,
+      "guardCenter": 0.4533623406376038
+    },
+    {
+      "input": {
+        "formula": "C12H22O11",
+        "target": "18O",
+        "resolution": 120000,
+        "recovery": 0.85
+      },
+      "lines": 23322,
+      "buildMs": 45.555379000000016,
+      "timing": {
+        "centered": {
+          "medianMs": 0.09686549999999272,
+          "p95Ms": 0.4408700000000181
+        },
+        "optimise": {
+          "medianMs": 0.27868749999998954,
+          "p95Ms": 0.675972999999999
+        },
+        "protectedGate": {
+          "medianMs": 0.256329000000008,
+          "p95Ms": 1.1305439999999862
+        }
+      },
+      "centerShare": 0.8968554715202726,
+      "share": 0.9378451827791472,
+      "leak": 0.0010868764912851242,
+      "centerLeak": 0.001886080766865432,
+      "guardShare": 0.8609690161831028,
+      "guardCenter": 0.8559931892349062
+    },
+    {
+      "input": {
+        "formula": "CuSO4",
+        "target": "34S",
+        "resolution": 60000,
+        "recovery": 0.75
+      },
+      "lines": 120,
+      "buildMs": 0.6905549999999891,
+      "timing": {
+        "centered": {
+          "medianMs": 0.025288000000003308,
+          "p95Ms": 0.041031000000003814
+        },
+        "optimise": {
+          "medianMs": 0.11655950000000814,
+          "p95Ms": 0.44119100000000344
+        },
+        "protectedGate": {
+          "medianMs": 0.10954900000000123,
+          "p95Ms": 1.6422910000000002
+        }
+      },
+      "centerShare": 0.30740893378085304,
+      "share": 0.4961427401995159,
+      "leak": 0.022167503095816003,
+      "centerLeak": 0.049178615590111094,
+      "guardShare": 0.3553229314570748,
+      "guardCenter": 0.2867374457726414
+    },
+    {
+      "input": {
+        "formula": "NaF",
+        "target": "light",
+        "resolution": 30000,
+        "recovery": 0.8
+      },
+      "lines": 1,
+      "buildMs": 0.06215300000002344,
+      "timing": {
+        "centered": {
+          "medianMs": 0.011827499999995439,
+          "p95Ms": 0.023215000000021746
+        },
+        "optimise": {
+          "medianMs": 0.04166250000001526,
+          "p95Ms": 0.3022929999999917
+        },
+        "protectedGate": {
+          "medianMs": 0.04126199999998903,
+          "p95Ms": 0.11548300000001177
+        }
+      },
+      "centerShare": 1,
+      "share": 1,
+      "leak": 0,
+      "centerLeak": 0,
+      "guardShare": 1,
+      "guardCenter": 1
+    }
+  ],
+  "stress": [
+    {
+      "input": {
+        "formula": "C20H40N4O6",
+        "target": "15N",
+        "resolution": 60000,
+        "recovery": 0.8
+      },
+      "count": 120540,
+      "ms": 388.99127899999996,
+      "rssKiB": 112492,
+      "bytes": 3784,
+      "roundtrip": true
+    },
+    {
+      "input": {
+        "formula": "I175Ca25",
+        "target": "light",
+        "resolution": 500,
+        "recovery": 0.8
+      },
+      "count": 142506,
+      "ms": 876.608509,
+      "rssKiB": 164088,
+      "bytes": 15195,
+      "roundtrip": true
+    },
+    {
+      "input": {
+        "formula": "I100Br25Cl25K19",
+        "target": "81Br:12 37Cl:6 41K",
+        "resolution": 500,
+        "recovery": 0.8
+      },
+      "count": 141960,
+      "ms": 1428.862265,
+      "rssKiB": 166468,
+      "bytes": 16173,
+      "roundtrip": true
+    }
+  ]
+}
