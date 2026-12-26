@@ -1,5 +1,7 @@
 # Isotope Window
 
+[Explore isotope windows · 打开同位素积分窗口演示](https://loaff123.github.io/isotope-window/)
+
 In the caffeine example, a centred window collects 80% of the target signal. Only **46.12%** of the signal inside it belongs to that target. Move the edges and the target share rises to **64.49%**, at the same recovery.
 
 Isotope Window models one neutral formula at a time. Choose an isotope composition, a resolving power and a recovery requirement. It finds a contiguous integration interval that minimises interference from other compositions of that formula at zero mass shift. Compare the window with a centred one and see which neighbours still leak in.
